@@ -239,7 +239,7 @@ h1{text-shadow:0 0 60px rgba(232,150,50,.25)}
  <div class="chips reveal"><span>موضة أطفال</span><span>مطاعم ومأكولات بحرية</span><span>أغذية ومنتجات تعبئة</span><span>محتوى زراعي</span><span>حماية وعناية بالسيارات</span><span>بيوتي سنتر وميكب عرايس</span><span>عيادات تجميل</span><span>وكالات تسويق رقمي</span><span>أثاث ومطابخ</span></div>
  <h3 class="reveal">سكربتات فيديو بأسلوبي</h3>
  <p class="sub reveal" id="scsub" style="margin:0">كلام بيتقال بطبيعية قدام الكاميرا، مش نص رسمي. افتتاح بيلمس موقف العميل، شرح بسيط، وبعدين دعوة واضحة. اختار المجال وهتلاقي السلسلة كاملة.</p>
- <div class="sctools" id="sctools" hidden><input id="ssearch" type="search" placeholder="دوّر في السكربتات… مثال: هوك، عربية، عرايس"><a class="pdfbtn" href="scripts-300.pdf" download>تحميل الـ300 سكربت PDF</a></div>
+ <div class="sctools" id="sctools" hidden><input id="ssearch" type="search" placeholder="دوّر في السكربتات… مثال: هوك، عربية، عرايس"></div>
  <div class="flds" id="sfields"></div>
 </section>
 <section class="contact" id="contact">
@@ -309,9 +309,9 @@ const DESIGNS=[{brand:"ElSeify للتسويق الرقمي",sub:"سلسلة حم
   const all=gr.items.concat(gr.items);
   all.forEach(d=>{const f=document.createElement('figure');f.className='dcard';
    if(d.vid){f.classList.add('vcard');if(d.r)f.style.setProperty('--r',d.r);
-    f.innerHTML='<img loading="lazy" src="'+d.src+'" alt="'+gr.brand+'"><span class="play">▶</span>';
-    f.onclick=()=>{lb.innerHTML='<video src="'+d.vid+'" controls autoplay playsinline></video>';lb.classList.add('on')}}
-   else if(d.src){f.innerHTML='<img loading="lazy" src="'+d.src+'" alt="'+gr.brand+'">';f.onclick=()=>{lb.innerHTML='<img src="'+d.src+'" alt="">';lb.classList.add('on')}}
+    f.innerHTML='<img data-n="'+d.src+'" alt="'+gr.brand+'"><span class="play">▶</span>';
+    f.onclick=()=>{lb.innerHTML='<video controls autoplay playsinline></video>';lb.classList.add('on');window.getA(d.vid,u=>{const v=lb.querySelector('video');if(v){v.src=u;v.play&&v.play().catch(()=>{})}})}}
+   else if(d.src){f.innerHTML='<img data-n="'+d.src+'" alt="'+gr.brand+'">';f.onclick=()=>{const u=f.querySelector('img').src;lb.innerHTML='<img src="'+u+'" alt="">';lb.classList.add('on')}}
    else{f.innerHTML='<div class="ph" style="--g:linear-gradient(150deg,'+d.ph+');--r:'+d.r+'">'+d.title+'</div>'}
    g.appendChild(f)})});
  box.querySelectorAll('.tilt').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;el.style.transform=`rotateY(${px*10}deg) rotateX(${-py*10}deg)`});el.addEventListener('pointerleave',()=>el.style.transform='')});
@@ -365,6 +365,23 @@ const DESIGNS=[{brand:"ElSeify للتسويق الرقمي",sub:"سلسلة حم
   if(!over){vy+=(.22-vy)*.01;vx+=(0-vx)*.02;rx+=((-20-rx%360+540)%360-180)*.003}
   px+=(tx-px)*.12;py+=(ty-py)*.12;
   cube.style.transform=`translate(${px}px,${py}px) rotateX(${rx}deg) rotateY(${ry}deg)`;requestAnimationFrame(f)})();
+})();
+</script>
+<script>
+(function(){const AS={},W={};
+ window.getA=function(n,cb){if(AS[n])cb(AS[n]);else(W[n]=W[n]||[]).push(cb)};
+ function done(n,u){AS[n]=u;document.querySelectorAll('img[data-n="'+n+'"]').forEach(i=>{i.src=u});(W[n]||[]).forEach(f=>f(u));W[n]=[]}
+ fetch('assets.json').then(r=>r.json()).then(m=>{
+  const P={},need={};
+  Object.keys(m.a).forEach(n=>{need[n]=m.a[n].length});
+  const order=Object.keys(m.a).sort((a,b)=>(/mp4/.test(a)?1:0)-(/mp4/.test(b)?1:0));
+  const packIdx=[];order.forEach(n=>m.a[n].forEach(p=>{if(packIdx.indexOf(p[0])<0)packIdx.push(p[0])}));
+  const got={};
+  function check(){order.forEach(n=>{if(AS[n]||got[n])return;const ps=m.a[n];if(ps.every(p=>P[p[0]])){got[n]=1;const bin=ps.map(p=>P[p[0]][p[1]]).join('');
+    const by=atob(bin),u8=new Uint8Array(by.length);for(let i=0;i<by.length;i++)u8[i]=by.charCodeAt(i);
+    done(n,URL.createObjectURL(new Blob([u8],{type:/mp4$/.test(n)?'video/mp4':'image/jpeg'})))}})}
+  (async()=>{for(let k=0;k<packIdx.length;k+=4){await Promise.all(packIdx.slice(k,k+4).map(i=>fetch('pk'+String(i).padStart(2,'0')+'.json').then(r=>r.json()).then(d=>{P[i]=d;check()}).catch(()=>{})))}})();
+ }).catch(()=>{});
 })();
 </script>
 </body>
