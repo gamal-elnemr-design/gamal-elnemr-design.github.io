@@ -409,7 +409,7 @@ const DESIGNS=NEWD.concat(OLD);DESIGNS.forEach((g,i)=>{g.rev=i%2==1});
   all.forEach(d=>{const f=document.createElement('figure');f.className='dcard';
    if(d.vid||d.file){f.classList.add('vcard');if(d.r)f.style.setProperty('--r',d.r);
     f.innerHTML=(d.poster?'<img src="'+d.poster+'" alt="'+gr.brand+'" loading="lazy" decoding="async">':'<img data-n="'+d.src+'" alt="'+gr.brand+'">')+'<span class="play">▶</span>';
-    f.onclick=()=>{lb.innerHTML='<video controls autoplay playsinline preload="none"'+(d.poster?' poster="'+d.poster+'"':'')+'></video>';lb.classList.add('on');const v=lb.querySelector('video');if(!v)return;if(d.file){v.src=d.file;v.play&&v.play().catch(()=>{})}else{window.getA(d.vid,u=>{v.src=u;v.play&&v.play().catch(()=>{})})}}}
+    f.onclick=()=>{lb.innerHTML='<video controls autoplay playsinline preload="metadata"'+(d.poster?' poster="'+d.poster+'"':'')+'></video>';lb.classList.add('on');const v=lb.querySelector('video');if(!v)return;if(d.file){v.src=d.file;v.play&&v.play().catch(()=>{})}else{window.getA(d.vid,u=>{v.src=u;v.play&&v.play().catch(()=>{})})}}}
    else if(d.src){f.innerHTML='<img data-n="'+d.src+'" alt="'+gr.brand+'">';f.onclick=()=>{const u=f.querySelector('img').src;lb.innerHTML='<img src="'+u+'" alt="">';lb.classList.add('on')}}
    else{f.innerHTML='<div class="ph" style="--g:linear-gradient(150deg,'+d.ph+');--r:'+d.r+'">'+d.title+'</div>'}
    g.appendChild(f)})});
