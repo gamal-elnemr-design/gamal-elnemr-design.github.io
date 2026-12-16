@@ -818,13 +818,16 @@ document.addEventListener("DOMContentLoaded",function(){
     group.add(pts);
 
     function resize() {
-      var w = host.clientWidth || 1, h = host.clientHeight || 1;
+      var w = host.clientWidth || 0, h = host.clientHeight || 0;
+      if (w < 60 || h < 60) return;
       r.setSize(w, h, false);
       cam.aspect = w / h; cam.updateProjectionMatrix();
       group.scale.setScalar(Math.max(0.6, Math.min(1.05, w / 700)));
     }
     resize();
     window.addEventListener('resize', resize);
+    try { if (window.ResizeObserver) new ResizeObserver(resize).observe(host); } catch (e) {}
+    setTimeout(resize, 600); setTimeout(resize, 1800); setTimeout(resize, 3600);
     cv.classList.add('on');
 
     var px = 0, py = 0, tx = 0, ty = 0, scrollP = 0, hidden = false;
