@@ -788,9 +788,10 @@ document.addEventListener("DOMContentLoaded",function(){
     sc.add(group);
 
     var core = new THREE.Mesh(
-      new THREE.TorusKnotGeometry(1.15, 0.33, 140, 20, 2, 3),
-      new THREE.MeshStandardMaterial({ color: 0x7b3ff2, metalness: 0.92, roughness: 0.22, emissive: 0x2a0d63, emissiveIntensity: 0.55 })
+      new THREE.TorusGeometry(1.42, 0.30, 44, 180),
+      new THREE.MeshStandardMaterial({ color: 0x7b3ff2, metalness: 0.85, roughness: 0.28, emissive: 0x3a1590, emissiveIntensity: 0.65, side: THREE.DoubleSide })
     );
+    core.rotation.x = 1.05;
     group.add(core);
 
     var cage = new THREE.Mesh(
@@ -799,8 +800,8 @@ document.addEventListener("DOMContentLoaded",function(){
     );
     group.add(cage);
 
-    sc.add(new THREE.AmbientLight(0x6b3fd4, 0.9));
-    var l1 = new THREE.PointLight(0xd9b8ff, 2.4, 20); l1.position.set(3, 3, 4); sc.add(l1);
+    sc.add(new THREE.AmbientLight(0x8a5fe8, 1.5));
+    var l1 = new THREE.PointLight(0xd9b8ff, 3.0, 22); l1.position.set(3, 3, 4); sc.add(l1);
     var l2 = new THREE.PointLight(0x5a2bd0, 2.0, 20); l2.position.set(-4, -2, 2); sc.add(l2);
 
     var N = isMobile ? 200 : 420;
@@ -843,8 +844,8 @@ document.addEventListener("DOMContentLoaded",function(){
       if (hidden) return;
       var t = ((now || t0) - t0) / 1000;
       px += (tx - px) * 0.055; py += (ty - py) * 0.055;
-      core.rotation.y = t * 0.35 + px * 0.55 + scrollP * 4.2;
-      core.rotation.x = -0.35 + py * 0.4 + scrollP * 1.1;
+      core.rotation.z = t * 0.45 + px * 0.5;
+      core.rotation.y = py * 0.35 + scrollP * 2.4;
       cage.rotation.y = -t * 0.12 - px * 0.3;
       cage.rotation.z = t * 0.06;
       pts.rotation.y = t * 0.05;
